@@ -1,0 +1,86 @@
+{
+  "catalog": "pei_sales",
+  "schema": "master",
+  "tables": {
+    "raw_customers": [
+      {
+        "check": "not_empty"
+      },
+      {
+        "check": "not_null",
+        "columns": ["customer_id"]
+      }
+    ],
+    "raw_products": [
+      {
+        "check": "not_empty"
+      },
+      {
+        "check": "not_null",
+        "columns": ["product_id", "category", "sub_category"]
+      }
+    ],
+    "raw_orders": [
+      {
+        "check": "not_empty"
+      },
+      {
+        "check": "unique",
+        "columns": ["row_id"]
+      },
+      {
+        "check": "not_null",
+        "columns": ["row_id", "customer_id", "product_id", "profit"]
+      }
+    ],
+    "enriched_customers": [
+      {
+        "check": "unique",
+        "columns": ["customer_id"]
+      },
+      {
+        "check": "not_null",
+        "columns": ["customer_id", "customer_name", "country"]
+      }
+    ],
+    "enriched_products": [
+      {
+        "check": "unique",
+        "columns": ["product_id"]
+      },
+      {
+        "check": "not_null",
+        "columns": ["product_id", "product_category", "product_sub_category"]
+      }
+    ],
+    "sales_master": [
+      {
+        "check": "unique",
+        "columns": ["row_id"]
+      },
+      {
+        "check": "not_null",
+        "columns": ["row_id","customer_id","customer_name","product_id","product_category","product_sub_category","country","order_date","ship_date","year","profit","quantity","discount"]
+      },
+
+      {
+        "check": "data_type",
+        "column": "profit",
+        "expected_type": "decimal(18,2)"
+      }
+    ],
+    "profit_aggregate": [
+      {
+        "check": "not_empty"
+      },
+      {
+        "check": "unique",
+        "columns": ["year","product_category","product_sub_category","customer_id"]
+      },
+      {
+        "check": "not_null",
+        "columns": ["total_profit"]
+      }
+    ]
+  }
+}
